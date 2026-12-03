@@ -1,0 +1,16 @@
+{
+  "comment": "Phase 2 (SFT variants on the base of run D): phase1 sources + a larger TinyGSM subset + Magicoder.",
+  "pretrain": {
+    "fineweb": {"registry": "fineweb", "num_shards": 4},
+    "finemath": {"registry": "finemath", "num_shards": 8},
+    "codeparrot": {"registry": "codeparrot", "num_shards": 10}
+  },
+  "sft": {
+    "gsm8k": {"registry": "gsm8k"},
+    "mbpp": {"registry": "mbpp"},
+    "tinygsm": {"registry": "tinygsm", "max_docs": 21000},
+    "smoltalk": {"registry": "smoltalk", "max_docs": 46000},
+    "tinygsm100k": {"registry": "tinygsm", "max_docs": 100000},
+    "magicoder": {"registry": "magicoder"}
+  }
+}
