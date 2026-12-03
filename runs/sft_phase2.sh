@@ -23,12 +23,14 @@ echo "=== SFT $TAG on base $BASE_TAG | mixture $MIX | NPROC=$NPROC | $(hostname)
 command -v uv &> /dev/null || curl -LsSf https://astral.sh/uv/install.sh | sh
 [ -d ".venv" ] || uv venv
 uv sync --extra gpu
-source .venv/bin/activate
+# Use the project's Python explicitly (not whatever "python" is on the node, e.g. the system Python 3.9)
+PY="$PWD/.venv/bin/python"
+"$PY" --version
 
-if [ "$NPROC" -gt 1 ]; then LAUNCH="torchrun --standalone --nproc_per_node=$NPROC -m"; SEP="--"; else LAUNCH="python -m"; SEP=""; fi
+if [ "$NPROC" -gt 1 ]; then LAUNCH="$PWD/.venv/bin/torchrun --standalone --nproc_per_node=$NPROC -m"; SEP="--"; else LAUNCH="$PY -m"; SEP=""; fi
 
 # Data: build only the new SFT sources (the others are already built and are not touched)
-python -m scripts.prepare_data --config configs/data/phase2.json --only tinygsm100k,magicoder
+"$PY" -m scripts.prepare_data --config configs/data/phase2.json --only tinygsm100k,magicoder
 
 # SFT on the pretrained base of run D, saved under a NEW tag (the SFT model of run D is kept)
 $LAUNCH scripts.chat_sft $SEP \
