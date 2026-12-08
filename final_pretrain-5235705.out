@@ -1,0 +1,29 @@
+=== final pretraining d12_final | mixture fineweb:0.15,finemath32:0.55,codeparrot:0.3 | NPROC=1 | resume -1 | kl005 | start mar 08 déc 2026 13:53:56 CET
+Resolved 152 packages in 77ms
+Checked 92 packages in 48ms
+Python 3.10.22
+=== pretrain source 'finemath32': {'registry': 'finemath', 'num_shards': 32}
+Downloaded 00014.parquet
+Downloaded 00012.parquet
+Downloaded 00015.parquet
+Downloaded 00019.parquet
+Downloaded 00018.parquet
+Downloaded 00016.parquet
+Downloaded 00017.parquet
+Downloaded 00009.parquet
+Downloaded 00022.parquet
+Downloaded 00024.parquet
+Downloaded 00023.parquet
+Downloaded 00026.parquet
+Downloaded 00010.parquet
+Downloaded 00031.parquet
+Downloaded 00020.parquet
+Downloaded 00027.parquet
+Downloaded 00011.parquet
+Downloaded 00029.parquet
+Downloaded 00021.parquet
+Downloaded 00030.parquet
+Downloaded 00013.parquet
+Downloaded 00025.parquet
+Downloaded 00008.parquet
+Downloaded 00028.parquet
