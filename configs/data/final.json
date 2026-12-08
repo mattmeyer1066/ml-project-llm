@@ -1,0 +1,17 @@
+{
+  "comment": "Final run: phase 2 sources + 32 FineMath shards (finemath32), so that FineMath is not repeated over the 7000 pretraining steps.",
+  "pretrain": {
+    "fineweb": {"registry": "fineweb", "num_shards": 4},
+    "finemath": {"registry": "finemath", "num_shards": 8},
+    "finemath32": {"registry": "finemath", "num_shards": 32},
+    "codeparrot": {"registry": "codeparrot", "num_shards": 10}
+  },
+  "sft": {
+    "gsm8k": {"registry": "gsm8k"},
+    "mbpp": {"registry": "mbpp"},
+    "tinygsm": {"registry": "tinygsm", "max_docs": 21000},
+    "smoltalk": {"registry": "smoltalk", "max_docs": 46000},
+    "tinygsm100k": {"registry": "tinygsm", "max_docs": 100000},
+    "magicoder": {"registry": "magicoder"}
+  }
+}
