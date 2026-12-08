@@ -27,3 +27,40 @@ Downloaded 00013.parquet
 Downloaded 00025.parquet
 Downloaded 00008.parquet
 Downloaded 00028.parquet
+[finemath32] part 1/32: 104,680 unique documents, 0 contaminated
+[finemath32] part 2/32: 104,680 unique documents, 1 contaminated
+[finemath32] part 3/32: 104,680 unique documents, 1 contaminated
+[finemath32] part 4/32: 104,680 unique documents, 0 contaminated
+[finemath32] part 5/32: 104,680 unique documents, 0 contaminated
+[finemath32] part 6/32: 104,680 unique documents, 1 contaminated
+[finemath32] part 7/32: 104,680 unique documents, 2 contaminated
+[finemath32] part 8/32: 104,680 unique documents, 2 contaminated
+[finemath32] part 9/32: 104,680 unique documents, 1 contaminated
+[finemath32] part 10/32: 104,680 unique documents, 2 contaminated
+[finemath32] part 11/32: 104,680 unique documents, 1 contaminated
+[finemath32] part 12/32: 104,680 unique documents, 1 contaminated
+[finemath32] part 13/32: 104,680 unique documents, 1 contaminated
+[finemath32] part 14/32: 104,680 unique documents, 1 contaminated
+[finemath32] part 15/32: 104,680 unique documents, 1 contaminated
+[finemath32] part 16/32: 104,680 unique documents, 1 contaminated
+[finemath32] part 17/32: 104,680 unique documents, 1 contaminated
+[finemath32] part 18/32: 104,680 unique documents, 2 contaminated
+[finemath32] part 19/32: 104,680 unique documents, 2 contaminated
+[finemath32] part 20/32: 104,680 unique documents, 0 contaminated
+[finemath32] part 21/32: 104,680 unique documents, 0 contaminated
+[finemath32] part 22/32: 104,680 unique documents, 1 contaminated
+[finemath32] part 23/32: 104,680 unique documents, 0 contaminated
+[finemath32] part 24/32: 104,680 unique documents, 2 contaminated
+[finemath32] part 25/32: 104,680 unique documents, 1 contaminated
+[finemath32] part 26/32: 104,680 unique documents, 1 contaminated
+[finemath32] part 27/32: 104,680 unique documents, 1 contaminated
+[finemath32] part 28/32: 104,680 unique documents, 0 contaminated
+[finemath32] part 29/32: 104,680 unique documents, 1 contaminated
+[finemath32] part 30/32: 104,680 unique documents, 0 contaminated
+[finemath32] part 31/32: 104,680 unique documents, 1 contaminated
+[finemath32] part 32/32: 104,680 unique documents, 1 contaminated
+[finemath32] built: {'raw': 3349760, 'empty': 0, 'filtered': 0, 'duplicates': 0, 'contaminated': 30, 'train': 3347730, 'val': 2000} -> /scratch/matmeyer/nanochat/data/finemath32 (fingerprint 0e656ab4c196)
+
+Summary:
+  pretrain         finemath32: train 3,347,730 | val 2,000 | duplicates 0 | contaminated 30 | fingerprint 0e656ab4c196
+2026-12-08 14:25:31,974 - nanochat.common - [32m[1mINFO[0m - Distributed world size: 1
