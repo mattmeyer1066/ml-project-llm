@@ -15,9 +15,10 @@ COUNTS = {
     "T": (5, 15, 98, 5),    # logs/d12_mixD_sftT.json
     "M": (7, 9, 74, 3),     # logs/d12_mixD_sftM.json
     "N": (54, 20, 85, 3),   # logs/d12_mixD_sftN.json
+    "N21": (40, 13, 47, 3), # logs/d12_mixD_sftN21.json
+    "G": (33, 18, 103, 1),  # logs/d12_mixD_sftG.json
 }
-PAIRS = [("A", "B"), ("B", "C"), ("C", "D"), ("A", "D"), ("D", "T"), ("D", "M"), ("T", "N")]
-
+PAIRS = [("A", "B"), ("B", "C"), ("C", "D"), ("A", "D"), ("D", "T"), ("D", "M"), ("T", "N"), ("D", "N21"), ("N", "N21"), ("N", "G")]
 
 def fisher(k1, n1, k2, n2):
     """Two-sided p-value: sum of P(k) over every k with P(k) <= P(k1) (hypergeometric urn)."""
