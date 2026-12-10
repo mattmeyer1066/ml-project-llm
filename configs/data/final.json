@@ -1,5 +1,5 @@
 {
-  "comment": "Final run: phase 2 sources + 32 FineMath shards (finemath32), so that FineMath is not repeated over the 7000 pretraining steps. gsm8k1: GSM8K solutions with exactly one calculator call (selection filter in my_filters.py).",
+  "comment": "Final run: phase 2 sources + 32 FineMath shards (finemath32), so that FineMath is not repeated over the 7000 pretraining steps.",
   "pretrain": {
     "fineweb": {"registry": "fineweb", "num_shards": 4},
     "finemath": {"registry": "finemath", "num_shards": 8},
@@ -12,7 +12,6 @@
     "tinygsm": {"registry": "tinygsm", "max_docs": 21000},
     "smoltalk": {"registry": "smoltalk", "max_docs": 46000},
     "tinygsm100k": {"registry": "tinygsm", "max_docs": 100000},
-    "magicoder": {"registry": "magicoder"},
-    "gsm8k1": {"registry": "gsm8k", "filter": "my_filters:one_calculator_call"}
+    "magicoder": {"registry": "magicoder"}
   }
 }
