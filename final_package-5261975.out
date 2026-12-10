@@ -1,0 +1,46 @@
+Already up to date.
+=== packaging rl:d12_final_rl20M | kl011 | start jeu 10 déc 2026 12:05:41 CET
+Removing submission/policy/model_000059.pt (packaged before)
+Removing submission/policy/meta_000059.json (packaged before)
+[policy] /scratch/matmeyer/nanochat/chatrl_checkpoints/d12_final_rl20M step 431: 3 ledger stages, 2.885e+18 training FLOPs
+    - base_train: 2.840e+18 FLOPs (d12_final, step 7000)
+    -        sft: 2.394e+16 FLOPs (d12_final_sftN, step 59)
+    -         rl: 2.115e+16 FLOPs (d12_final_rl20M, step 431)
+Data: 9 sources in the lineage, C_data = 0.000e+00 FLOPs (see data_manifest.json)
+Budget (inference is fixed and not charged):
+            C_pretrain: 2.840e+18 FLOPs ( 94.67% of budget)
+                 C_SFT: 2.394e+16 FLOPs (  0.80% of budget)
+                  C_RL: 2.115e+16 FLOPs (  0.70% of budget)
+               C_total: 2.885e+18 FLOPs ( 96.17% of budget B=3.0e+18)
+                status: OK, within budget
+     C_data (not in B): 0.000e+00 FLOPs declared for data selection
+
+Submission written to submission/. Next, dry-run it on the validation suite (score + budget):
+    python -m scripts.evaluate --submission submission/
+2026-12-10 12:06:39,326 - nanochat.common - [32m[1mINFO[0m - Distributed world size: 1
+2026-12-10 12:06:39,327 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Loading model from submission/policy with step 431
+2026-12-10 12:06:39,865 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Building model with config: {'sequence_len': 1024, 'vocab_size': 32768, 'n_layer': 12, 'n_head': 6, 'n_kv_head': 6, 'n_embd': 768, 'window_pattern': 'L'}
+Autodetected device type: cuda
+Model: submission/policy | official solver | config: {'num_samples': 1, 'temperature': 0.0, 'top_k': 50, 'max_new_tokens': 512, 'math_aggregation': 'first', 'code_selection': 'first'}
+Evaluating on 638 problems from data/val
+  [256/638] running accuracy 47.66% | 12s
+  [512/638] running accuracy 44.14% | 26s
+  [638/638] running accuracy 39.81% | 37s
+================================================================================
+              code/mbpp_easy:   7.69%  (n=91)
+            code/python_math:  52.00%  (n=200)
+             math/arithmetic:  56.50%  (n=200)
+             math/gsm8k_easy:  20.41%  (n=147)
+                 family code:  29.85%
+                 family math:  38.45%
+                 FINAL SCORE:  34.15
+--------------------------------------------------------------------------------
+      inference tokens: mean 145 / max 568 per problem (allowance 16,384; inference FLOPs, not charged: 3.25e+10 per problem)
+            C_pretrain: 2.840e+18 FLOPs ( 94.67% of budget)
+                 C_SFT: 2.394e+16 FLOPs (  0.80% of budget)
+                  C_RL: 2.115e+16 FLOPs (  0.70% of budget)
+               C_total: 2.885e+18 FLOPs ( 96.17% of budget B=3.0e+18)
+                status: OK, within budget
+     C_data (not in B): 0.000e+00 FLOPs declared for data selection
+Evaluation time: 37s
+=== end jeu 10 déc 2026 12:07:18 CET
