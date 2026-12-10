@@ -1,7 +1,7 @@
 #!/bin/bash
 # =============================================================================
 # Long RL on the final model: 5e7 math + 5e7 code tokens (1e8 in all).
-# The RL test (2e7 tokens from d12_final_sftN, rl_test-5245386.out) raised S from 25.75 to 34.15 for 0.70% of B.
+# The RL test (2e7 tokens from d12_final_sftN, logs/rl_test-5245386.out) raised S from 25.75 to 34.15 for 0.70% of B.
 # Budget: SFT models end at ~95.5% of B; 1e8 RL tokens cost ~3.5% (README: 2.1e16 FLOPs per 2e7 tokens) -> ~99%.
 # A checkpoint is saved every 100 RL steps; the intermediate ones (every 500 steps) are evaluated too, to pick the best.
 #

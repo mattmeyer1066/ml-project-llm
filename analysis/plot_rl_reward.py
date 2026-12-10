@@ -8,7 +8,7 @@ of the same domain. Also prints the raw mean reward per block of steps, to quote
 
 Usage (from the repo root; matplotlib is in the "dev" group, which pyproject.toml does not install by default):
     uv run --extra cpu --group dev python analysis/plot_rl_reward.py
-    uv run --extra cpu --group dev python analysis/plot_rl_reward.py --short rl_test-5245386.out --long rl_long-5245939.out
+    uv run --extra cpu --group dev python analysis/plot_rl_reward.py --short logs/rl_test-5245386.out --long logs/rl_long-5245939.out
 """
 import argparse
 import re
@@ -64,8 +64,8 @@ def print_blocks(name, runs, block):
 
 def main():
     p = argparse.ArgumentParser()
-    p.add_argument("--short", default="rl_test-5245386.out", help="log of the 1e7 + 1e7 token RL")
-    p.add_argument("--long", default="rl_long-5245939.out", help="log of the 5e7 + 5e7 token RL")
+    p.add_argument("--short", default="logs/rl_test-5245386.out", help="log of the 1e7 + 1e7 token RL")
+    p.add_argument("--long", default="logs/rl_long-5245939.out", help="log of the 5e7 + 5e7 token RL")
     p.add_argument("--out", default="analysis/figures/rl_reward.pdf")
     args = p.parse_args()
 
