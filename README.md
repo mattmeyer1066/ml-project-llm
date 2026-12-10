@@ -1,5 +1,61 @@
 # CS-433 Project 2, Option A: Compute-Limited LLM Training for Math & Code
 
+## Our submission (Matteo Meyer, Ulysse du Sordet, Loann Colli)
+
+This section documents what we added to the starter code. The rest of this README is the course's documentation of
+the starter code. We did not modify any of the files listed as fixed in [Section 7](#7-what-you-may-not-change).
+
+**Submitted model:** `rl:d12_final_rl20M`, score **34.15** on the validation suite (baseline: 8.87), using
+**96.17%** of the budget B = 3e18 FLOPs.
+
+| Stage | What | FLOPs | % of B |
+|---|---|---|---|
+| Pretraining | d12, 7000 steps (3.67B tokens), mixture 15% FineWeb / 55% FineMath (32 shards) / 30% CodeParrot | 2.840e18 | 94.67 |
+| SFT | recipe N: `gsm8k:4,mbpp:8,tinygsm100k:1` (no SmolTalk), one pass (59 steps) | 2.394e16 | 0.80 |
+| RL | fixed pipeline, 1e7 math + 1e7 code tokens | 2.115e16 | 0.70 |
+| Data selection (C_data, not in B) | none | 0 | - |
+
+### Reproduce the submitted model
+
+From the repository root, on one GPU (about 8-9 h on an NVIDIA L40S, of which 6.6 h of pretraining):
+
+```bash
+NPROC=1 bash runs/experiment.sh
+```
+
+It builds the data (`configs/data/final.json`) and the fixed RL problems, trains the fixed tokenizer, then runs
+pretraining, SFT and RL, evaluates the model, and packages it in `submission/` with our data card
+(`configs/data_card.json`). The last line must be `OK, within budget`. Data and checkpoints go to
+`$NANOCHAT_BASE_DIR` (default `~/.cache/nanochat`).
+
+### What we added
+
+| Path | Content |
+|---|---|
+| `configs/data/phase1.json` | data sources of the pretraining-mixture ablation (FineWeb, FineMath 8 shards, CodeParrot) |
+| `configs/data/phase2.json` | + SFT sources of the post-training ablation (TinyGSM 100K, Magicoder) |
+| `configs/data/final.json` | data of the submitted model (FineMath 32 shards, so that it is not repeated) |
+| `configs/data_card.json` | how each source is used (passed to `make_submission --data-card`) |
+| `my_filters.py` | selection filter `one_calculator_call` (GSM8K solutions with one calculator call); used only in an SFT experiment that did not improve the score, not in the submitted model |
+| `runs/mixed.sh` | pretraining-mixture ablation (runs B, C, D; same as `runs/baseline.sh` except the mixture) |
+| `runs/sft_phase2.sh` | SFT ablation on the pretrained model of run D (runs T, M, N, N21, G) |
+| `runs/final_pretrain.sh`, `runs/final_post.sh` | final pretraining (94.7% of B), then SFT recipe N, evaluation and error counts |
+| `runs/rl_test.sh`, `runs/rl_long.sh` | RL with 1e7 + 1e7 tokens (submitted) and with 5e7 + 5e7 tokens (not better) |
+| `runs/sft_short.sh` | SFT variants of the final model with the filtered GSM8K source (not better) |
+| `runs/final_package.sh` | packaging of the submitted model and the graders' check |
+| `runs/experiment.sh` | runner that rebuilds the submitted model from scratch (above) |
+| `analysis/count_errors.py`, `analysis/show_answers.py` | error analysis: regenerate answers, count calculator calls, `####` lines, truncations, runnable programs |
+| `analysis/significance.py` | two-sided Fisher exact tests of the report (Appendix B) |
+| `analysis/plot_rl_reward.py` | figure of the mean RL reward (`analysis/figures/rl_reward.pdf`) |
+| `analysis/compute_total.py` | total training compute of all our runs |
+| `logs/` | evaluation results (`<model>.json`), saved answers and error counts (`*.jsonl`), job logs (`*.out`) |
+
+The analysis scripts run from the repository root, for example `python3 analysis/significance.py` and
+`python3 analysis/compute_total.py`; the figure needs matplotlib:
+`uv run --extra cpu --group dev python analysis/plot_rl_reward.py`.
+
+---
+
 You get a fixed compute budget, counted in FLOPs, and an empty model. With that budget you train a small
 language model **from scratch**, to score as high as possible on a **hidden** suite of grade-school math and basic
 Python programming problems. Every model is evaluated the same way: one greedy answer per problem.
