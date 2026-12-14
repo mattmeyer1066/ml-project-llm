@@ -27,6 +27,7 @@ RUNS = [
     ("Other SFT variants of the final model", "S8", "logs/d12_final_sftS8.json", ("sft",), False),
     ("Other SFT variants of the final model", "S24", "logs/d12_final_sftS24.json", ("sft",), False),
     ("RL 5e7 + 5e7 tokens", "F + RL 1e8", "logs/d12_final_sftN_rl100M.json", ("rl",), False),
+    ("Reproducibility re-run", "repro", "logs/repro-5262723.out", ("pretrain", "sft", "rl"), False),
 ]
 
 
