@@ -15,6 +15,11 @@ the starter code. We did not modify any of the files listed as fixed in [Section
 | RL | fixed pipeline, 1e7 math + 1e7 code tokens | 2.115e16 | 0.70 |
 | Data selection (C_data, not in B) | none | 0 | - |
 
+**Submitted checkpoint:** the packaged submission is in `submission/` (checkpoint, tokenizer, data card, runner).
+The model files are stored with [Git LFS](https://git-lfs.com): install it, then run `git lfs pull` after cloning
+(if the checkout fails because of a hook, run `git restore --source=HEAD :/`). Check it with
+`python -m scripts.evaluate --submission submission/`.
+
 ### Reproduce the submitted model
 
 From the repository root, on one GPU (about 8-9 h on an NVIDIA L40S, of which 6.6 h of pretraining):
