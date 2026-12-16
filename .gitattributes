@@ -1,0 +1,2 @@
+submission/**/*.pt filter=lfs diff=lfs merge=lfs -text
+submission/**/*.pkl filter=lfs diff=lfs merge=lfs -text

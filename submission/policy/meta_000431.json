@@ -1,0 +1,78 @@
+{
+  "model_config": {
+    "sequence_len": 1024,
+    "vocab_size": 32768,
+    "n_layer": 12,
+    "n_head": 6,
+    "n_kv_head": 6,
+    "n_embd": 768,
+    "window_pattern": "L"
+  },
+  "compute_ledger": {
+    "stages": [
+      {
+        "uid": "65b3fb87ac5641738dfadfe016a0250e",
+        "stage": "base_train",
+        "flops": 2.840048575709184e+18,
+        "finished_at": "2026-12-08T20:14:59+00:00",
+        "run": "dummy",
+        "model_tag": "d12_final",
+        "step": 7000,
+        "tokens": 3670016000,
+        "mixture": {
+          "fineweb": 0.15,
+          "finemath32": 0.55,
+          "codeparrot": 0.3
+        },
+        "init_from": null,
+        "data": {
+          "pretrain": {
+            "fineweb": "3ffcc40e161ce26cbef6b1763f875fc4f33e110477c2b31a6499bd20cfb19c98",
+            "finemath32": "0e656ab4c196cc669cd9a791e7b58a0177ccc696edaa6480d24e6768b1b16651",
+            "codeparrot": "00fd9e700dc9febca5f55e59443b9e0109060ecc443e847066887c8254e02372"
+          }
+        }
+      },
+      {
+        "uid": "7837810092824c4aa99cb1a55c7ad67a",
+        "stage": "sft",
+        "flops": 2.393755228097741e+16,
+        "finished_at": "2026-12-08T22:01:35+00:00",
+        "run": "dummy",
+        "model_tag": "d12_final_sftN",
+        "step": 59,
+        "tokens": 30932992,
+        "mixture": "gsm8k:4,mbpp:8,tinygsm100k:1",
+        "parent": "base:d12_final:None",
+        "data": {
+          "sft": {
+            "gsm8k": "041b5f20507a8f447a021ada64493c105b7c96fd91b3abf44a9832dcd827b3ab",
+            "mbpp": "b141a30b4cec0defb7fec941a2a3d7422d151e35770f4956205a0cedae0f0bb5",
+            "tinygsm100k": "1e588306dbfcdf35939fd451e33324cb1809d8bf2c10fe7f75b6c98045d0c9ac"
+          }
+        }
+      },
+      {
+        "uid": "84a6a5ca449049e8ad2190f19e37b9f5",
+        "stage": "rl",
+        "flops": 2.114982970449859e+16,
+        "finished_at": "2026-12-09T10:18:05+00:00",
+        "run": "dummy",
+        "model_tag": "d12_final_rl20M",
+        "step": 431,
+        "rollout_flops": 4245488538683808.0,
+        "math_tokens": 10002385.0,
+        "code_tokens": 10030604.0,
+        "data": {
+          "rl": {
+            "gsm8k": "e03f6abf66c5ba950e6c2640156436f1f55d9b1f4acce45d08c777a286b96760",
+            "tinygsm": "063b14ebd41271d7864b6ee92792b0f76bc4bb74729040fb49559e7cb0309eac",
+            "mbpp": "8261ef1acc2f7790fd286425fe61614cc118791fea6c8a88fb424415e6da0f82"
+          }
+        },
+        "parent": "sft:d12_final_sftN:None"
+      }
+    ],
+    "train_flops": 2.88513595769466e+18
+  }
+}
